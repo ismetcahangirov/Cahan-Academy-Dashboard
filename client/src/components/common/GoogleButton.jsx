@@ -39,7 +39,7 @@ const GoogleButton = ({ label, onSuccess, onError, disabled, className }) => {
       )}
     >
       <span aria-hidden="true" className="btn btn-outline btn-block pointer-events-none h-11 group-hover:border-accent-text group-hover:bg-accent-soft">
-        <GoogleG className="h-4 w-4" />
+        <GoogleG className="btn-keep-icon h-4 w-4" />
         {label}
       </span>
       <div className="absolute inset-0 flex items-center justify-center overflow-hidden opacity-0">

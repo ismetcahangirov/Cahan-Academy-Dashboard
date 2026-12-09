@@ -9,7 +9,6 @@ import { formatDate } from '../../utils/formatDate';
 import { Badge, Button, Card, EmptyState, PageShell, Section, StatusPill } from '../../components/ui';
 import { StatusDot } from '../../components/ui';
 import OrnateFrame from '../../components/ornament/OrnateFrame';
-import CornerFlourish from '../../components/ornament/CornerFlourish';
 import { USER_STATUS } from '../users/peopleStatus';
 
 const InfoRow = ({ icon: Icon, label, value }) => (
@@ -27,7 +26,6 @@ const InfoRow = ({ icon: Icon, label, value }) => (
 // Attendance figure: dot (same non-colour pattern as the bar) + small-caps label + number
 const AttendanceStat = ({ status, label, value }) => (
   <Card className="relative p-4">
-    <CornerFlourish corner="tr" className="absolute right-2 top-2 h-5 w-5" />
     <div className="flex items-center gap-2">
       <StatusDot status={status} />
       <p className="sc text-[0.8rem] text-ink-muted">{label}</p>

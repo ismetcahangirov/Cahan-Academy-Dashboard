@@ -1,6 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import CornerFlourish from '../ornament/CornerFlourish';
 
 /**
  * StatCard — ornate frame for a single figure on dashboards.
@@ -16,10 +15,7 @@ const StatCard = ({ label, value, icon: Icon, hint, trend, trendLabel, as: Tag =
   const TrendIcon = trend ? TREND[trend] : null;
   return (
     <Tag className={cn('card-ornate card-hover block p-5 sm:p-6', className)} {...rest}>
-      <CornerFlourish corner="tr" className="absolute right-2.5 top-2.5 h-6 w-6" />
-      <CornerFlourish corner="bl" className="absolute bottom-2.5 left-2.5 h-6 w-6" />
-      {/* pr-6 keeps long small-caps labels clear of the top-right flourish (h-6 at right-2.5) */}
-      <div className="relative flex items-start gap-4 pr-6">
+      <div className="relative flex items-start gap-4">
         {Icon && (
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-accent-text">
             <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
