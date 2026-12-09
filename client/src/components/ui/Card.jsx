@@ -1,15 +1,11 @@
 import { cn } from '../../lib/utils';
 import { BookmarkRibbon } from '../ornament/Ribbons';
-import CornerFlourish from '../ornament/CornerFlourish';
 
 /**
  * Card — the content container.
  *
- * variant:
- *   'plain'     thin frame, white/wine surface — dense lists, table wrappers, forms (default)
- *   'ornate'    + inner hairline, inner glow, two corner flourishes — highlights, summaries
- *   'paper'     parchment fill + texture — reading content, forms in auth/detail pages
- *   'featured'  ornate + a satin bookmark ribbon hanging from the top edge — the one item to notice
+ * Every variant is the lace card (satin framed by embroidered lace, see .card in styles/components.css; same as the
+ * site): 'plain' (default), 'ornate', 'paper', 'featured' (+ a satin bookmark ribbon hanging from the top edge).
  * hover: lift on hover (transform only) for clickable cards;  as: element/component (e.g. Link).
  *
  * <Card className="p-5">…</Card>
@@ -25,12 +21,6 @@ const VARIANT = {
 
 const Card = ({ as: Tag = 'div', variant = 'plain', hover = false, className, children, ...rest }) => (
   <Tag className={cn(VARIANT[variant] || VARIANT.plain, hover && 'card-hover', className)} {...rest}>
-    {(variant === 'ornate' || variant === 'featured') && (
-      <>
-        <CornerFlourish corner="tl" className="absolute left-2.5 top-2.5 h-6 w-6" />
-        <CornerFlourish corner="br" className="absolute bottom-2.5 right-2.5 h-6 w-6" />
-      </>
-    )}
     {variant === 'featured' && <BookmarkRibbon />}
     {children}
   </Tag>

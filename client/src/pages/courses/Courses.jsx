@@ -174,12 +174,7 @@ const Courses = () => {
               type="button"
               onClick={() => setCategory(chip.value)}
               aria-pressed={category === chip.value}
-              className={cn(
-                'sc min-h-10 whitespace-nowrap rounded-full border px-4 text-[0.9rem] transition-colors',
-                category === chip.value
-                  ? 'border-accent bg-accent text-accent-fg'
-                  : 'border-line-strong bg-transparent text-accent-text hover:bg-surface-2'
-              )}
+              className={cn('btn btn-sm shrink-0', category === chip.value ? 'btn-primary' : 'btn-outline')}
             >
               {chip.label}
             </button>

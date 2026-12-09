@@ -11,6 +11,7 @@ import PublicRoute from './components/PublicRoute';
 import RoleRoute from './components/RoleRoute';
 import Spinner from './components/common/Spinner';
 import { toastOptions } from './components/ui/toast';
+import LaceSize from './components/ornament/LaceSize';
 
 // Lazy-loaded Pages
 const Login = lazy(() => import('./pages/Login'));
@@ -62,6 +63,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Toaster position="top-right" reverseOrder={false} toastOptions={toastOptions} containerClassName="orn-toaster" />
+      <LaceSize />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Public Routes */}

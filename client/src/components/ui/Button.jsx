@@ -1,18 +1,17 @@
-import { AlertTriangle } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { EdelweissGlyph } from '../ornament/Edelweiss';
 import Spinner from '../common/Spinner';
 
 /**
- * Button — small-caps label, pill shape.
+ * Button — small-caps label on satin framed by embroidered lace (see .btn in styles/components.css; same as the site).
  *
  * variant:
- *   'primary'  solid #5C000E, the main action of a view (one per area)
- *   'outline'  outline pill with the edelweiss motif at the end (secondary CTA, reference style)
- *   'ghost'    quiet text button (toolbar, cancel)
- *   'danger'   destructive: heavy outline + alert icon (meaning carried by icon + weight, not colour)
- * size: 'sm' | 'md' | 'lg';  block: full width;  icon: lucide component on the left;
- * iconOnly: square icon button (pass aria-label);  motif: force/hide the edelweiss (default on for outline);
+ *   'primary'  wine satin (white satin on dark and wine surfaces), the main action of a view (one per area)
+ *   'outline'  white satin (wine satin on dark and wine surfaces), the secondary action
+ *   'ghost'    quiet text button, no lace (toolbar, cancel, icon buttons)
+ *   'danger'   destructive: outline look, heavier label
+ * Every lace button shows the logo's edelweiss right after its label (CSS ::after); motif={false} hides it.
+ * size: 'sm' | 'md' | 'lg';  block: full width;  icon: lucide component (shown only on ghost and iconOnly buttons:
+ * lace buttons carry just the label + edelweiss);  iconOnly: icon button (pass aria-label);
  * loading: shows a spinner and disables;  as: render another element/component (e.g. as={Link} to="/x").
  *
  * <Button onClick={save}>Yadda saxla</Button>
@@ -35,8 +34,8 @@ const Button = ({
   type,
   ...rest
 }) => {
-  const showMotif = motif ?? (variant === 'outline' && !iconOnly);
-  const LeadIcon = variant === 'danger' && !Icon ? AlertTriangle : Icon;
+  // lace buttons carry only their label and the edelweiss: icons show on icon-only and ghost buttons alone
+  const LeadIcon = iconOnly || variant === 'ghost' ? Icon : undefined;
   const iconSize = size === 'sm' ? 15 : size === 'lg' ? 19 : 17;
   const isButton = Comp === 'button';
 
@@ -52,6 +51,7 @@ const Button = ({
         size !== 'md' && `btn-${size}`,
         block && 'btn-block',
         iconOnly && 'btn-icon',
+        motif === false && 'btn-nomotif',
         className
       )}
       {...rest}
@@ -62,7 +62,6 @@ const Button = ({
         LeadIcon && <LeadIcon size={iconSize} strokeWidth={1.6} aria-hidden="true" />
       )}
       {!iconOnly && children}
-      {showMotif && !loading && <EdelweissGlyph className="btn-motif text-current" />}
     </Comp>
   );
 };

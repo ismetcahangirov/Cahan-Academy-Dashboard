@@ -64,39 +64,94 @@
   background-size: 512px 512px;
 }
 
-.card {
-  position: relative;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+/* Cards and blocks (.card, .card-paper, .card-ornate, .letter-paper): the buttons' design on a panel — a satin cushion
+ * framed by the raised embroidered Venise lace, made by scripts/textures/card-lace.py (public/ornaments/card/):
+ *   ::before  frame-*.webp through border-image: the four rounded corners whole (always the small card's size), a
+ *             plain straight run of lace repeating along the sides, the satin filling the middle; masked away in the
+ *             middle of each side, where ...
+ *   ::after   ... crest-{t,b,l,r}-*.webp put back the one bend (crest) of each side, exactly once, whatever the size.
+ * So a big block looks like the small stat card: same corners, one bend in the middle of every side.
+ * White satin on light surfaces (dark ink stays readable), wine satin on dark and wine surfaces.
+ * --lace = drawn size of a corner (= 255 art px); --lace-out = how far the lace stands outside the box;
+ * the raised cord sits at 63% of --lace, and the transparent border keeps the content inside it. */
+:root,
+.theme-light {
+  --card-frame: url("/ornaments/card/frame-white.webp");
+  --crest-t: url("/ornaments/card/crest-t-white.webp");
+  --crest-b: url("/ornaments/card/crest-b-white.webp");
+  --crest-l: url("/ornaments/card/crest-l-white.webp");
+  --crest-r: url("/ornaments/card/crest-r-white.webp");
 }
-
-.card-paper {
-  position: relative;
-  background-color: var(--paper);
-  background-image: var(--tex-paper);
-  background-size: 512px 512px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glow-inset), var(--shadow-sm);
+.dark,
+.theme-wine {
+  --card-frame: url("/ornaments/card/frame-wine.webp");
+  --crest-t: url("/ornaments/card/crest-t-wine.webp");
+  --crest-b: url("/ornaments/card/crest-b-wine.webp");
+  --crest-l: url("/ornaments/card/crest-l-wine.webp");
+  --crest-r: url("/ornaments/card/crest-r-wine.webp");
 }
-
-/* ornate = thin outer border + inner hairline frame + soft inner glow */
-.card-ornate {
-  position: relative;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glow-inset), var(--shadow-md);
+.theme-light {
+  --card-frame: url("/ornaments/card/frame-white.webp");
+  --crest-t: url("/ornaments/card/crest-t-white.webp");
+  --crest-b: url("/ornaments/card/crest-b-white.webp");
+  --crest-l: url("/ornaments/card/crest-l-white.webp");
+  --crest-r: url("/ornaments/card/crest-r-white.webp");
 }
-.card-ornate::before {
+.card,
+.card-paper,
+.card-ornate,
+.letter-paper {
+  --lace: 4.5rem;
+  --lace-out: 0.9rem;
+  /* crest piece: 148 x 176 art px; the band under its middle 108 px is cut away */
+  --crest-w: calc(var(--lace) * 148 / 255);
+  --crest-d: calc(var(--lace) * 176 / 255);
+  --crest-gap: calc(var(--lace) * 108 / 255);
+  position: relative;
+  isolation: isolate;
+  border: calc(var(--lace) * 0.63 - var(--lace-out)) solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* big blocks (LaceSize marks them data-lace-size="lg") get rounder, larger corners */
+:is(.card, .card-paper, .card-ornate, .letter-paper)[data-lace-size="lg"] {
+  --lace: 6rem;
+}
+/* overflow:hidden would clip the frame, which reaches past the box (!important: the utility layer wins otherwise) */
+:is(.card, .card-paper, .card-ornate, .letter-paper).overflow-hidden {
+  overflow: visible !important;
+}
+:is(.card, .card-paper, .card-ornate, .letter-paper)::before,
+:is(.card, .card-paper, .card-ornate, .letter-paper)::after {
   content: "";
   position: absolute;
-  inset: 6px;
-  border: 1px solid var(--line-hair);
-  border-radius: calc(var(--radius-lg) - 5px);
+  inset: calc(var(--lace) * -0.63);
+  z-index: -1;
   pointer-events: none;
+}
+:is(.card, .card-paper, .card-ornate, .letter-paper)::before {
+  border: var(--lace) solid transparent;
+  border-image: var(--card-frame) 255 fill / var(--lace) round;
+  mask-image:
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0), linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0);
+  mask-size:
+    var(--crest-gap) var(--crest-d), var(--crest-gap) var(--crest-d), var(--crest-d) var(--crest-gap),
+    var(--crest-d) var(--crest-gap), 100% 100%;
+  mask-position: top center, bottom center, left center, right center, 0 0;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: border-box;
+  mask-composite: exclude, exclude, exclude, exclude, add;
+}
+:is(.card, .card-paper, .card-ornate, .letter-paper)::after {
+  background-image: var(--crest-t), var(--crest-b), var(--crest-l), var(--crest-r);
+  background-size:
+    var(--crest-w) var(--crest-d), var(--crest-w) var(--crest-d), var(--crest-d) var(--crest-w),
+    var(--crest-d) var(--crest-w);
+  background-position: top center, bottom center, left center, right center;
+  background-repeat: no-repeat;
 }
 
 .card-hover {
@@ -108,20 +163,56 @@
   }
 }
 
-/* ------------------------------------------------------------------ buttons */
+/* <EdelweissGlyph />: the logo flower with bolder lines (vector, public/ornaments/edelweiss-glyph.svg), in currentColor; drawn 40% past its box (layout unchanged)
+ * so it reads next to text */
+.edel-glyph {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/ornaments/edelweiss-glyph.svg") center / contain no-repeat;
+  transform: scale(1.4);
+}
+
+/* <OrnamentDivider /> scroll beside the flower: vector art (public/ornaments/divider-scroll.svg) in currentColor;
+ * about half the flower's height so the edelweiss stays the largest part of the divider */
+.orn-scroll {
+  display: block;
+  flex-shrink: 0;
+  height: 0.625rem;
+  aspect-ratio: 604 / 254;
+  background-color: currentColor;
+  mask: url("/ornaments/divider-scroll.svg") center / 100% 100% no-repeat;
+}
+
+/* ------------------------------------------------------------------ buttons
+ * Every button is a strip of burgundy satin ("atlas") framed by raised embroidered Venise lace, cut out of one
+ * generated picture by scripts/textures/btn-satin.py into public/ornaments/btn/<tone>-{cap-l,cap-r,band}.webp.
+ * ::before paints it: the two ends (--cap wide) plus the band, which repeats fleur to fleur between them
+ * (padding-inline + background-origin: content-box make the tiles fit exactly). The label sits on the satin.
+ * Tones: wine for light surfaces, white (same threads recoloured) for dark and wine surfaces.
+ * No border, no box-shadow: they would draw a rectangle around the lace. */
 .btn {
-  --btn-h: 2.5rem;
+  --btn-h: 3rem;
+  --btn-pad: 0.25rem;
+  --cap: calc(var(--btn-h) * 0.9669);
+  --tile: calc(var(--btn-h) * 1.0663);
+  --art-l: none;
+  --art-r: none;
+  --art-band: none;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: var(--btn-h);
-  padding: 0 1.15rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  min-width: calc(var(--cap) * 2 + var(--tile) * 0.8);
+  padding: 0 calc(var(--btn-h) * 0.45 + var(--btn-pad));
+  border: 0;
+  border-radius: 0;
+  background: none;
   font-family: var(--font-sc);
-  /* uppercase via lang so az "i" becomes "İ" (the SC font draws i as dotless) */
   text-transform: uppercase;
   font-weight: 700;
   font-size: 0.95rem;
@@ -130,95 +221,162 @@
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
+  text-decoration: none;
   font-size-adjust: none;
   transition:
-    background-color var(--dur-1) var(--ease-silk),
-    border-color var(--dur-1) var(--ease-silk),
     color var(--dur-1) var(--ease-silk),
     transform var(--dur-1) var(--ease-silk);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  /* the band runs 2px under each end: at fractional zoom a hairline gap at the joins showed the page through */
+  padding-inline: calc(var(--cap) - 2px);
+  pointer-events: none;
+  background-image: var(--art-l), var(--art-r), var(--art-band);
+  background-size: auto 100%;
+  background-position: left center, right center, left center;
+  background-repeat: no-repeat, no-repeat, round no-repeat;
+  background-origin: border-box, border-box, content-box;
+  background-clip: border-box, border-box, content-box;
+  transition: filter var(--dur-1) var(--ease-silk);
+}
+.btn:hover:not(:disabled)::before {
+  filter: brightness(1.12) saturate(1.05);
 }
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
+/* Disabled: the art turns to grey thread, the label to the subtle ink.
+ * A busy button (aria-busy, `loading`) keeps its own look: only the spinner says it is working. */
 .btn:disabled,
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.5;
+}
+.btn:disabled:not([aria-busy="true"]),
+.btn[aria-disabled="true"]:not([aria-busy="true"]) {
+  color: #F3EEEF;
+}
+.btn-ghost:disabled:not([aria-busy="true"]),
+.btn-ghost[aria-disabled="true"]:not([aria-busy="true"]) {
+  color: var(--ink-subtle);
+}
+.btn:disabled:not([aria-busy="true"])::before,
+.btn[aria-disabled="true"]:not([aria-busy="true"])::before {
+  filter: grayscale(1) contrast(0.7) brightness(1.15);
 }
 .btn svg {
   flex-shrink: 0;
 }
 .btn-sm {
-  --btn-h: 2rem;
-  padding: 0 0.85rem;
+  --btn-h: 2.5rem;
+  --btn-pad: 0.15rem;
   font-size: 0.85rem;
 }
 .btn-lg {
-  --btn-h: 3rem;
-  padding: 0 1.6rem;
+  --btn-h: 3.75rem;
+  --btn-pad: 0.6rem;
   font-size: 1.05rem;
 }
 .btn-block {
   width: 100%;
 }
+/* icon only: just the two lace ends, a short satin oval */
 .btn-icon {
   padding: 0;
-  width: var(--btn-h);
+  width: calc(var(--cap) * 2);
+  min-width: calc(var(--cap) * 2);
 }
 
-.btn-primary {
-  background-color: var(--accent);
-  color: var(--accent-fg);
-  box-shadow: var(--shadow-sm);
-}
-.btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-hover);
-}
-.dark .btn-primary:not(.theme-light *) {
-  border-color: var(--line-strong);
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: var(--accent-text);
-  border-color: var(--line-strong);
-}
-.btn-outline:hover:not(:disabled) {
-  border-color: var(--accent-text);
-  background-color: var(--accent-soft);
-}
-
-.btn-ghost {
-  background-color: transparent;
-  color: var(--ink-muted);
-}
-.btn-ghost:hover:not(:disabled) {
-  color: var(--ink);
-  background-color: var(--surface-2);
-}
-
-/* danger is carried by the icon + weight, never by a foreign colour */
-.btn-danger {
-  background-color: transparent;
-  color: var(--accent-text);
-  border: 1.5px solid var(--accent-text);
-  font-weight: 700;
-}
-.btn-danger:hover:not(:disabled) {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
-}
-.theme-wine .btn-danger:hover:not(:disabled),
-.dark .btn-danger:hover:not(:disabled):not(.theme-light *) {
-  background-color: #5C000E;
-  border-color: #E2D1D4;
+/* wine satin: primary on light surfaces; outline/danger on dark and wine surfaces */
+.btn-primary,
+.dark .btn-outline:not(.theme-light *),
+.theme-wine .btn-outline,
+.dark .btn-danger:not(.theme-light *),
+.theme-wine .btn-danger {
+  --art-l: url("/ornaments/btn/wine-cap-l.webp");
+  --art-r: url("/ornaments/btn/wine-cap-r.webp");
+  --art-band: url("/ornaments/btn/wine-band.webp");
+  --btn-edel: #FFFFFF;
   color: #FFFFFF;
 }
+/* white lace on a light page needs a hairline of shade to read: a drop-shadow follows the lace's alpha */
+.btn-outline:not(:disabled)::before,
+.btn-danger:not(:disabled)::before {
+  filter: drop-shadow(0 0 0.6px rgba(92, 0, 14, 0.55)) drop-shadow(0 1px 3px rgba(92, 0, 14, 0.16));
+}
+.btn-outline:hover:not(:disabled)::before,
+.btn-danger:hover:not(:disabled)::before {
+  filter: drop-shadow(0 0 0.6px rgba(92, 0, 14, 0.7)) drop-shadow(0 2px 5px rgba(92, 0, 14, 0.22));
+}
+.dark .btn-outline:not(.theme-light *)::before,
+.theme-wine .btn-outline::before,
+.dark .btn-danger:not(.theme-light *)::before,
+.theme-wine .btn-danger::before {
+  filter: none;
+}
+.dark .btn-outline:hover:not(:disabled):not(.theme-light *)::before,
+.theme-wine .btn-outline:hover:not(:disabled)::before,
+.dark .btn-danger:hover:not(:disabled):not(.theme-light *)::before,
+.theme-wine .btn-danger:hover:not(:disabled)::before {
+  filter: brightness(1.12) saturate(1.05);
+}
+/* white satin: outline/danger on light surfaces; primary on dark and wine surfaces */
+.btn-outline,
+.btn-danger,
+.dark .btn-primary:not(.theme-light *),
+.theme-wine .btn-primary {
+  --art-l: url("/ornaments/btn/white-cap-l.webp");
+  --art-r: url("/ornaments/btn/white-cap-r.webp");
+  --art-band: url("/ornaments/btn/white-band.webp");
+  --btn-edel: #5C000E;
+  color: #5C000E;
+}
+.btn-danger {
+  font-weight: 700;
+}
 
-.btn-motif {
-  width: 0.9em;
-  height: 0.9em;
+/* ghost stays quiet: no lace, a soft pill on hover (toolbars, close, pagination) */
+.btn-ghost {
+  min-width: 0;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  transition:
+    background-color var(--dur-1) var(--ease-silk),
+    color var(--dur-1) var(--ease-silk);
+}
+.btn-ghost.btn-icon {
+  padding: 0;
+  width: var(--btn-h);
+  min-width: var(--btn-h);
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-2);
+  color: var(--ink);
+}
+
+/* the logo's edelweiss (public/ornaments/btn/edelweiss.svg, from scripts/build-brand-sprite.mjs) after the label, as a mask
+ * so it takes --btn-edel: never the satin's own colour (white on wine satin, wine on white satin).
+ * Not on ghost or icon-only buttons; motif={false} adds .btn-nomotif. */
+.btn:not(.btn-ghost, .btn-icon, .btn-nomotif)::after {
+  content: "";
+  flex: none;
+  order: 1;
+  /* the satin inside the raised cord is ~45% of the height: the flower stays clear of that inner frame */
+  width: calc(var(--btn-h) * 0.4);
+  height: calc(var(--btn-h) * 0.4);
+  margin-inline: -0.05rem calc(var(--btn-h) * 0.1); /* keep it off the curve of the cord at the end */
+  background-color: var(--btn-edel, currentColor);
+  mask: url("/ornaments/btn/edelweiss.svg") center / contain no-repeat;
+}
+/* lace buttons carry only the label and the edelweiss; a stray icon in hand-written markup stays hidden
+ * (.btn-keep-icon opts a brand mark back in, e.g. the Google "G" on the sign-in button) */
+.btn:not(.btn-ghost, .btn-icon) > svg:not(.btn-keep-icon) {
+  display: none;
 }
 
 /* ------------------------------------------------------------------ status system (no colour semantics)
