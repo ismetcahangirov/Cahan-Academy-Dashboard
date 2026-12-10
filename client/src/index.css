@@ -3,8 +3,10 @@
 
 /* The LMS is dark-only: <html class="dark"> is static (no theme switch). `.theme-light` turns one panel white
    (light tokens + light ornament art), `.theme-wine` into a deep wine panel. `dark:` utilities apply everywhere
-   except inside a `.theme-light` panel (a wine panel nested in a light one is dark again). */
-@custom-variant dark (&:where(.dark:not(.theme-light *), .dark *:not(.theme-light, .theme-light *), .theme-wine, .theme-wine *));
+   except inside a `.theme-light` panel (a wine panel nested in a light one is dark again).
+   Blocks (.card, .card-paper, .card-ornate, .letter-paper) take the opposite tone of their surface: white on the
+   wine/dark app and panels, wine on the white (.theme-light) panels, so `dark:` flips inside them too. */
+@custom-variant dark (&:where(.dark:not(.theme-light *), .dark *:not(.theme-light, .theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper), :is(.card, .card-paper, .card-ornate, .letter-paper) *), .theme-wine, .theme-wine *:not(:is(.card, .card-paper, .card-ornate, .letter-paper), :is(.card, .card-paper, .card-ornate, .letter-paper) *), .theme-light :is(.card, .card-paper, .card-ornate, .letter-paper), .theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) *));
 
 /*
  * Cahan Academy · ornate theme tokens.  Read docs/DESIGN.md before changing anything here.
@@ -104,9 +106,12 @@
 
 /* ------------------------------------------------------------------ light token set
  * The app root is always .dark; these light tokens apply inside .theme-light panels (white reading panels).
- * :root keeps them as the base so the dark set below only has to override. */
+ * :root keeps them as the base so the dark set below only has to override.
+ * Blocks on the dark app / in wine panels take the light set (white blocks on wine). */
 :root,
-.theme-light {
+.theme-light,
+.dark :is(.card, .card-paper, .card-ornate, .letter-paper):not(.theme-light *),
+.theme-wine :is(.card, .card-paper, .card-ornate, .letter-paper) {
   color-scheme: light;
 
   --page: #FAF7F8;          /* s .03  faint parchment */
@@ -177,9 +182,10 @@
 
 /* ------------------------------------------------------------------ dark token set (the app)
  * .theme-wine applies the dark token set to a single panel (sidebar, dashboard / profile hero),
- * so ornaments and text inside it use the on-dark variants. */
+ * so ornaments and text inside it use the on-dark variants. Blocks in white panels take it too (wine blocks). */
 .dark,
-.theme-wine {
+.theme-wine,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) {
   color-scheme: dark;
 
   --page: #120003;          /* s 1.80 */
@@ -257,8 +263,14 @@
   color: var(--ink);
 }
 
-/* A deeper, warmer wine panel (sidebar, dashboard hero) */
-.theme-wine {
+/* a block resolves its own text colour from the tone it takes (see the token sets above) */
+:is(.card, .card-paper, .card-ornate, .letter-paper) {
+  color: var(--ink);
+}
+
+/* A deeper, warmer wine panel (sidebar, dashboard hero, blocks in white panels) */
+.theme-wine,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) {
   --page: #2E0007;          /* s 1.5 */
   --surface: #3C0009;       /* s 1.35 */
   --surface-2: #4A000B;     /* s 1.2 */
@@ -322,7 +334,8 @@ body {
 }
 
 /* Legacy: pages that still use <img src="/cahan-logo.svg" class="brand-logo"> */
-.dark .brand-logo:not(.theme-light *) {
+.dark .brand-logo:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .brand-logo {
   filter: brightness(0) invert(1);
 }
 

@@ -31,8 +31,9 @@
   line-height: 1.05;
   color: var(--accent-text);
 }
-.dark .script-title:not(.theme-light *),
-.theme-wine .script-title {
+.dark .script-title:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .script-title,
+.theme-wine .script-title:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *) {
   color: var(--ink);
 }
 
@@ -83,14 +84,17 @@
   --crest-r: url("/ornaments/card/crest-r-white.webp");
 }
 .dark,
-.theme-wine {
+.theme-wine,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) {
   --card-frame: url("/ornaments/card/frame-wine.webp");
   --crest-t: url("/ornaments/card/crest-t-wine.webp");
   --crest-b: url("/ornaments/card/crest-b-wine.webp");
   --crest-l: url("/ornaments/card/crest-l-wine.webp");
   --crest-r: url("/ornaments/card/crest-r-wine.webp");
 }
-.theme-light {
+.theme-light,
+.dark :is(.card, .card-paper, .card-ornate, .letter-paper):not(.theme-light *),
+.theme-wine :is(.card, .card-paper, .card-ornate, .letter-paper) {
   --card-frame: url("/ornaments/card/frame-white.webp");
   --crest-t: url("/ornaments/card/crest-t-white.webp");
   --crest-b: url("/ornaments/card/crest-b-white.webp");
@@ -293,10 +297,12 @@
 
 /* wine satin: primary on light surfaces; outline/danger on dark and wine surfaces */
 .btn-primary,
-.dark .btn-outline:not(.theme-light *),
-.theme-wine .btn-outline,
-.dark .btn-danger:not(.theme-light *),
-.theme-wine .btn-danger {
+.dark .btn-outline:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-outline,
+.theme-wine .btn-outline:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.dark .btn-danger:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-danger,
+.theme-wine .btn-danger:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *) {
   --art-l: url("/ornaments/btn/wine-cap-l.webp");
   --art-r: url("/ornaments/btn/wine-cap-r.webp");
   --art-band: url("/ornaments/btn/wine-band.webp");
@@ -312,23 +318,28 @@
 .btn-danger:hover:not(:disabled)::before {
   filter: drop-shadow(0 0 0.6px rgba(92, 0, 14, 0.7)) drop-shadow(0 2px 5px rgba(92, 0, 14, 0.22));
 }
-.dark .btn-outline:not(.theme-light *)::before,
-.theme-wine .btn-outline::before,
-.dark .btn-danger:not(.theme-light *)::before,
-.theme-wine .btn-danger::before {
+.dark .btn-outline:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-outline::before,
+.theme-wine .btn-outline:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.dark .btn-danger:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-danger::before,
+.theme-wine .btn-danger:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *)::before {
   filter: none;
 }
-.dark .btn-outline:hover:not(:disabled):not(.theme-light *)::before,
-.theme-wine .btn-outline:hover:not(:disabled)::before,
-.dark .btn-danger:hover:not(:disabled):not(.theme-light *)::before,
-.theme-wine .btn-danger:hover:not(:disabled)::before {
+.dark .btn-outline:hover:not(:disabled):not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-outline:hover:not(:disabled)::before,
+.theme-wine .btn-outline:hover:not(:disabled):not(:is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.dark .btn-danger:hover:not(:disabled):not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *)::before,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-danger:hover:not(:disabled)::before,
+.theme-wine .btn-danger:hover:not(:disabled):not(:is(.card, .card-paper, .card-ornate, .letter-paper) *)::before {
   filter: brightness(1.12) saturate(1.05);
 }
 /* white satin: outline/danger on light surfaces; primary on dark and wine surfaces */
 .btn-outline,
 .btn-danger,
-.dark .btn-primary:not(.theme-light *),
-.theme-wine .btn-primary {
+.dark .btn-primary:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .btn-primary,
+.theme-wine .btn-primary:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *) {
   --art-l: url("/ornaments/btn/white-cap-l.webp");
   --art-r: url("/ornaments/btn/white-cap-r.webp");
   --art-band: url("/ornaments/btn/white-band.webp");
@@ -415,7 +426,8 @@
   background-color: var(--accent);
   color: var(--accent-fg);
 }
-.dark .status-filled:not(.theme-light *) {
+.dark .status-filled:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .status-filled {
   background-color: #5C000E;
   color: #FFFFFF;
   border-color: var(--line-strong);
@@ -542,7 +554,8 @@
 .field:hover:not(:disabled) {
   border-color: var(--ornament-soft);
 }
-.dark .field:hover:not(:disabled):not(.theme-light *) {
+.dark .field:hover:not(:disabled):not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .field:hover:not(:disabled) {
   border-color: var(--ink-subtle);
 }
 .field:focus,
@@ -574,8 +587,9 @@ select.field {
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
 }
-.dark select.field:not(.theme-light *),
-.theme-wine select.field {
+.dark select.field:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *),
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) select.field,
+.theme-wine select.field:not(:is(.card, .card-paper, .card-ornate, .letter-paper) *) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E2D1D4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .field-hint {
@@ -763,7 +777,8 @@ select.field {
   background-image: linear-gradient(90deg, transparent, rgba(92, 0, 14, 0.07), transparent);
   animation: orn-shimmer 1.6s var(--ease-silk) infinite;
 }
-.dark .skeleton:not(.theme-light *)::after {
+.dark .skeleton:not(.theme-light *, :is(.card, .card-paper, .card-ornate, .letter-paper) *)::after,
+.theme-light :is(.card, .card-paper, .card-ornate, .letter-paper) .skeleton::after {
   background-image: linear-gradient(90deg, transparent, rgba(92, 0, 14, 0.45), transparent);
 }
 @media (prefers-reduced-motion: reduce) {
